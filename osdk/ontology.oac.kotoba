@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9312
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.civillabourisco9312.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9312")
+  (:iri-base "https://itonami.cloud/ns/civil-labour-isco-9312#")
+
+  (class :civil-labour-isco-9312/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:civil-labour-isco-9312/DomainGovernedArtifact])
+    (:primary-key :civil-labour-isco-9312/entityId)
+    (:required [:civil-labour-isco-9312/entityId :civil-labour-isco-9312/givenName :civil-labour-isco-9312/familyName :civil-labour-isco-9312/iscoCode :civil-labour-isco-9312/certificationLevel :civil-labour-isco-9312/registeredAt])
+    (:invariant "The governor must never dispatch hardware directly; all :high and :safety-critical actions require human sign-off before execution.")
+    (:meaning "governor"))
+
+  (class :civil-labour-isco-9312/SitePrepRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:civil-labour-isco-9312/DomainGovernedArtifact])
+    (:primary-key :civil-labour-isco-9312/entityId)
+    (:required [:civil-labour-isco-9312/entityId :civil-labour-isco-9312/robotModel :civil-labour-isco-9312/batteryLevel :civil-labour-isco-9312/lastCalibration :civil-labour-isco-9312/operational])
+    (:invariant "Every CrewMember must carry a valid ISCO-08 occupational code; this ontology is scoped to code 9312 (Civil Engineering Labourers).")
+    (:meaning "taxonomy"))
+
+  (class :civil-labour-isco-9312/HeavyLiftExoskeleton
+    (:extends [:kotoba/Resource])
+    (:implements [:civil-labour-isco-9312/DomainGovernedArtifact])
+    (:primary-key :civil-labour-isco-9312/entityId)
+    (:required [:civil-labour-isco-9312/entityId :civil-labour-isco-9312/payloadCapacityKg :civil-labour-isco-9312/hydraulicPressureMpa :civil-labour-isco-9312/serviceIntervalDays :civil-labour-isco-9312/lastServiceAt])
+    (:invariant "No SitePrepRobot or HeavyLiftExoskeleton may be marked operational without a passing SafetyInspection within the current service interval.")
+    (:meaning "safety"))
+
+  (class :civil-labour-isco-9312/SafetyInspection
+    (:extends [:kotoba/Resource])
+    (:implements [:civil-labour-isco-9312/DomainGovernedArtifact])
+    (:primary-key :civil-labour-isco-9312/entityId)
+    (:required [:civil-labour-isco-9312/entityId :civil-labour-isco-9312/inspectionType :civil-labour-isco-9312/findingsCount :civil-labour-isco-9312/hazardSeverity :civil-labour-isco-9312/conductedAt])
+    (:invariant "Every GovernorDecision must be recorded in the immutable audit ledger with timestamp, actor identity, and decision outcome.")
+    (:meaning "audit"))
+
+  (class :civil-labour-isco-9312/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:civil-labour-isco-9312/DomainGovernedArtifact])
+    (:primary-key :civil-labour-isco-9312/entityId)
+    (:required [:civil-labour-isco-9312/entityId :civil-labour-isco-9312/actionProposalId :civil-labour-isco-9312/decisionOutcome :civil-labour-isco-9312/riskTier :civil-labour-isco-9312/decidedAt])
+    (:invariant "The crew retains ownership of all safety and inspection records; no closed SaaS site-management system may hold authoritative copies.")
+    (:meaning "governance"))
+
+  (class :civil-labour-isco-9312/SiteClearanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:civil-labour-isco-9312/DomainGovernedArtifact])
+    (:primary-key :civil-labour-isco-9312/entityId)
+    (:required [:civil-labour-isco-9312/entityId :civil-labour-isco-9312/zoneId :civil-labour-isco-9312/areaSquareMeters :civil-labour-isco-9312/obstructionsRemoved :civil-labour-isco-9312/clearedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of site clearing operations performed by the site-prep robot, including terrain and obstruction data."))
+
+  (relation :civil-labour-isco-9312/crewMemberAssignedToRobot
+    (:from :civil-labour-isco-9312/CrewMember)
+    (:to :civil-labour-isco-9312/SitePrepRobot)
+    (:foreign-key :civil-labour-isco-9312/entityId))
+
+  (relation :civil-labour-isco-9312/crewMemberUsesExoskeleton
+    (:from :civil-labour-isco-9312/CrewMember)
+    (:to :civil-labour-isco-9312/HeavyLiftExoskeleton)
+    (:foreign-key :civil-labour-isco-9312/entityId))
+
+  (relation :civil-labour-isco-9312/safetyInspectionCoversSite
+    (:from :civil-labour-isco-9312/SafetyInspection)
+    (:to :civil-labour-isco-9312/SiteClearanceRecord)
+    (:foreign-key :civil-labour-isco-9312/entityId))
+
+  (relation :civil-labour-isco-9312/governorDecisionGatesAction
+    (:from :civil-labour-isco-9312/GovernorDecision)
+    (:to :civil-labour-isco-9312/SafetyInspection)
+    (:foreign-key :civil-labour-isco-9312/entityId))
+
+  (relation :civil-labour-isco-9312/sitePrepRobotProducesClearance
+    (:from :civil-labour-isco-9312/SitePrepRobot)
+    (:to :civil-labour-isco-9312/SiteClearanceRecord)
+    (:foreign-key :civil-labour-isco-9312/entityId))
+
+  (action :civil-labour-isco-9312/register-crew-member
+    (:target :civil-labour-isco-9312/CrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new worker into the civil labour crew with ISCO-08 9312 classification and initial certification level."))
+
+  (action :civil-labour-isco-9312/calibrate-site-prep-robot
+    (:target :civil-labour-isco-9312/SitePrepRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a sensor calibration cycle on the site-prep robot and updates the lastCalibration timestamp."))
+
+  (action :civil-labour-isco-9312/log-safety-inspection
+    (:target :civil-labour-isco-9312/SafetyInspection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new safety inspection event with findings, hazard severity, and inspection type."))
+
+  (action :civil-labour-isco-9312/issue-governor-decision
+    (:target :civil-labour-isco-9312/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a gating decision (approved, blocked, or escalated) for a proposed action proposal based on risk tier."))
+
+  (action :civil-labour-isco-9312/service-heavy-lift-exoskeleton
+    (:target :civil-labour-isco-9312/HeavyLiftExoskeleton)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Performs mandatory maintenance service on the exoskeleton and resets the service interval counter."))
+
+  (action :civil-labour-isco-9312/record-site-clearance
+    (:target :civil-labour-isco-9312/SiteClearanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a completed site clearing operation including zone, area, and obstruction data."))
+
+)
