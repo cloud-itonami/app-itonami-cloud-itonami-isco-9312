@@ -1,6 +1,6 @@
-export { CrewMember } from './objects/CrewMember.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { HeavyLiftExoskeleton } from './objects/HeavyLiftExoskeleton.js';
-export { SafetyInspection } from './objects/SafetyInspection.js';
-export { SiteClearanceRecord } from './objects/SiteClearanceRecord.js';
-export { SitePrepRobot } from './objects/SitePrepRobot.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco9312ConceptNode } from './objects/Isco9312ConceptNode.js';
+export { Isco9312CrosswalkEdge } from './objects/Isco9312CrosswalkEdge.js';
+export { Isco9312Receipt } from './objects/Isco9312Receipt.js';
+export { Isco9312SchemeEntry } from './objects/Isco9312SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
