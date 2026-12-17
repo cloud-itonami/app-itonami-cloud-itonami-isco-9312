@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafetyInspection } from './SafetyInspection.js';
-import type { SitePrepRobot } from './SitePrepRobot.js';
+import type { Isco9312SchemeEntry } from './Isco9312SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SiteClearanceRecord {
+export namespace Isco9312Receipt {
   export type PropertyKeys =
-    | 'areaSquareMeters'
-    | 'clearedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'obstructionsRemoved'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'zoneId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveringInspection: $SingleLinkAccessor<SafetyInspection>;
-    readonly producingRobot: $SingleLinkAccessor<SitePrepRobot>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9312SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaSquareMeters'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaSquareMeters: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClearedAt'
-     */
-    readonly clearedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace SiteClearanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,9 +70,39 @@ export namespace SiteClearanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ObstructionsRemoved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly obstructionsRemoved: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptId'
+     */
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,41 +118,41 @@ export namespace SiteClearanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ZoneId'
+     *   display name: 'VerifiedAt'
      */
-    readonly zoneId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SiteClearanceRecord, SiteClearanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9312Receipt, Isco9312Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteClearanceRecord.Props = keyof SiteClearanceRecord.Props,
-  > = $Osdk.Instance<SiteClearanceRecord, OPTIONS, K>;
+    K extends keyof Isco9312Receipt.Props = keyof Isco9312Receipt.Props,
+  > = $Osdk.Instance<Isco9312Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteClearanceRecord.Props = keyof SiteClearanceRecord.Props,
+    K extends keyof Isco9312Receipt.Props = keyof Isco9312Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SiteClearanceRecord extends $ObjectTypeDefinition {
+export interface Isco9312Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SiteClearanceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9312Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SiteClearanceRecord.ObjectSet;
-    props: SiteClearanceRecord.Props;
-    linksType: SiteClearanceRecord.Links;
-    strictProps: SiteClearanceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SiteClearanceRecord';
-    description: 'A record of site clearing operations performed by the site-prep robot, including terrain and obstruction data.';
-    displayName: 'Site Clearance Record';
+    objectSet: Isco9312Receipt.ObjectSet;
+    props: Isco9312Receipt.Props;
+    linksType: Isco9312Receipt.Links;
+    strictProps: Isco9312Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9312Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9312.';
+    displayName: 'ISCO-9312 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,31 +160,24 @@ export interface SiteClearanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringInspection: $ObjectMetadata.Link<SafetyInspection, false>;
-      producingRobot: $ObjectMetadata.Link<SitePrepRobot, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9312SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaSquareMeters'
+       *   display name: 'CanonicalTargetId'
        */
-      areaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClearedAt'
-       */
-      clearedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,12 +193,6 @@ export interface SiteClearanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,9 +205,39 @@ export interface SiteClearanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObstructionsRemoved'
+       *   display name: 'OntologyVerificationState'
        */
-      obstructionsRemoved: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptId'
+       */
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,25 +253,25 @@ export interface SiteClearanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZoneId'
+       *   display name: 'VerifiedAt'
        */
-      zoneId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SiteClearanceRecord';
+    rid: 'ri.Isco9312Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SiteClearanceRecord = {
+export const Isco9312Receipt = {
   type: 'object',
-  apiName: 'SiteClearanceRecord',
+  apiName: 'Isco9312Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SiteClearanceRecord',
+    rid: 'ri.Isco9312Receipt',
   },
-} satisfies SiteClearanceRecord & { internalDoNotUseMetadata: { rid: string } } as SiteClearanceRecord;
+} satisfies Isco9312Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9312Receipt;
